@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" class="">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- viewport-fit=cover for iOS safe areas -->
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content="Al Hafiz Furniture – Custom-made new furniture, expert restoration of old pieces, and wholesale supply across Pakistan." />
+    <!-- Android browser chrome tint -->
+    <meta name="theme-color" content="#8B5E3C" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="Al Hafiz Furniture" />
+
+    <!-- Favicon + Apple Touch Icon -->
+    <link rel="icon" type="image/png" href="/logo/logo.png" />
+    <link rel="apple-touch-icon" href="/logo/logo.png" />
+    <link rel="manifest" href="/manifest.json" />
+
+    <title>Al Hafiz Furniture – Crafted. Restored. Delivered.</title>
+
+    <!-- Google Fonts: preconnect + font-display:swap + subset to weights used -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script>
+      // Inline dark mode init — prevents flash before React mounts
+      (function () {
+        try {
+          var stored = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (stored === 'dark' || (!stored && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

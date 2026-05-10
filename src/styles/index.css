@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: auto; /* Lenis handles smooth scroll on desktop */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Prevent horizontal scroll site-wide */
+    overflow-x: hidden;
+  }
+
+  body {
+    @apply font-body bg-cream text-dark transition-colors duration-300;
+    overflow-x: hidden;
+    /* Safe area padding for iOS home indicator */
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .dark body {
+    @apply bg-dark text-cream;
+  }
+
+  h1, h2, h3, h4, h5 {
+    @apply font-heading;
+  }
+
+  /* Minimum 16px body text — prevents iOS zoom on focus */
+  input, select, textarea {
+    font-size: 16px !important;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
+
+  /* Respect reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  /* ── Shine / sweep button effect ── */
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+      120deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%
+    );
+    transition: left 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .btn-shine:hover::after {
+      left: 150%;
+    }
+  }
+
+  /* ── Gold animated underline for section headings ── */
+  .gold-underline {
+    position: relative;
+    display: inline-block;
+  }
+  .gold-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    height: 3px;
+    width: 0%;
+    background: linear-gradient(90deg, #D4A373, #8B5E3C);
+    border-radius: 2px;
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .gold-underline.animated::after {
+    width: 100%;
+  }
+
+  /* ── Wood grain texture overlay ── */
+  .wood-texture {
+    position: relative;
+  }
+  .wood-texture::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.05'/%3E%3C/svg%3E");
+    background-size: 200px 200px;
+    pointer-events: none;
+    border-radius: inherit;
+    z-index: 1;
+  }
+
+  /* ── Floating WhatsApp pulse ring (desktop only) ── */
+  @keyframes whatsapp-pulse {
+    0%   { box-shadow: 0 0 0 0px rgba(37, 211, 102, 0.5); }
+    100% { box-shadow: 0 0 0 16px rgba(37, 211, 102, 0); }
+  }
+  .wa-pulse {
+    animation: whatsapp-pulse 3s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+  }
+
+  /* ── Lightbox ── */
+  .lightbox-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.96);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  /* ── Gallery hover (desktop only) ── */
+  .gallery-item {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  @media (hover: hover) {
+    .gallery-item img {
+      transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+    }
+    .gallery-item .overlay {
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+    .gallery-item:hover .overlay {
+      opacity: 1;
+    }
+  }
+  .gallery-item .overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(31, 27, 23, 0.75) 0%, transparent 55%);
+    display: flex;
+    align-items: flex-end;
+    padding: 0.75rem;
+  }
+
+  /* ── Service card ── */
+  .service-card {
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+                box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  @media (hover: hover) {
+    .service-card:hover {
+      transform: translateY(-6px) scale(1.015);
+    }
+  }
+
+  /* ── Swiper pagination (larger dots for touch) ── */
+  .swiper-pagination-bullet {
+    background: #D4A373 !important;
+    opacity: 0.4;
+    width: 10px !important;
+    height: 10px !important;
+  }
+  .swiper-pagination-bullet-active {
+    opacity: 1 !important;
+    transform: scale(1.3) !important;
+    background: #8B5E3C !important;
+  }
+
+  /* ── Sticky bottom bar safe area ── */
+  .sticky-bottom-bar {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* ── Dark mode scrollbar ── */
+  :root {
+    --scrollbar-track: #FAF6F1;
+    --scrollbar-thumb: #D4A373;
+  }
+  .dark {
+    --scrollbar-track: #1F1B17;
+    --scrollbar-thumb: #8B5E3C;
+  }
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--scrollbar-track); }
+  ::-webkit-scrollbar-thumb { background: var(--scrollbar-thumb); border-radius: 2px; }
+}
+
+@layer utilities {
+  .text-shadow-lg {
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  }
+  .transition-premium {
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* Min tap target utility */
+  .tap-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
